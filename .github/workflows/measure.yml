@@ -1,0 +1,102 @@
+name: Measure a planet
+
+on:
+  workflow_dispatch:
+    inputs:
+      toi:
+        description: "TOI target, e.g. 6599.01"
+        required: true
+        type: string
+      tic:
+        description: "TIC override (optional)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System libraries for WeasyPrint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b fonts-noto-core fonts-dejavu-core
+
+      - name: Install Python requirements
+        run: pip install -r requirements.txt
+
+      - name: Measure
+        id: measure
+        continue-on-error: true
+        run: |
+          if [ -n "${{ inputs.tic }}" ]; then
+            python measure.py --toi "${{ inputs.toi }}" --tic "${{ inputs.tic }}"
+          else
+            python measure.py --toi "${{ inputs.toi }}"
+          fi
+
+      - name: Derive
+        id: derive
+        if: steps.measure.outcome == 'success'
+        continue-on-error: true
+        run: python derive.py --run "runs/toi-${{ inputs.toi }}"
+
+      - name: Paper
+        id: paper
+        if: steps.measure.outcome == 'success'
+        continue-on-error: true
+        run: python paper.py --run "runs/toi-${{ inputs.toi }}"
+
+      - name: Stage outputs and record stage outcomes
+        if: always()
+        run: |
+          mkdir -p "outputs/toi-${{ inputs.toi }}"
+          if [ -d "runs/toi-${{ inputs.toi }}" ]; then
+            cp -r "runs/toi-${{ inputs.toi }}/." "outputs/toi-${{ inputs.toi }}/"
+          fi
+          {
+            echo "# Workflow status for TOI-${{ inputs.toi }}"
+            echo
+            echo "- measure: ${{ steps.measure.outcome }}"
+            echo "- derive: ${{ steps.derive.outcome }}"
+            echo "- paper: ${{ steps.paper.outcome }}"
+          } > "outputs/toi-${{ inputs.toi }}/WORKFLOW-STATUS.md"
+
+      - name: Upload the run folder as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toi-${{ inputs.toi }}-run
+          path: runs/toi-${{ inputs.toi }}/
+          if-no-files-found: warn
+
+      - name: Commit outputs back to the repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs/
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Run TOI-${{ inputs.toi }} (measure: ${{ steps.measure.outcome }}, derive: ${{ steps.derive.outcome }}, paper: ${{ steps.paper.outcome }})"
+            git push
+          fi
+
+      - name: Fail the run if the measure stage failed
+        if: steps.measure.outcome == 'failure'
+        run: |
+          echo "Measure stage failed; whatever the run produced has been committed to outputs/."
+          exit 1
