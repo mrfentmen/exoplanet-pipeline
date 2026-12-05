@@ -1,0 +1,12 @@
+# Pinned to the versions the pipeline was built and verified with locally
+# (Lapis's astro + pdf venvs, 2026-12-03). Pinning is deliberate: the parity
+# test compares runner numbers against local numbers, and dependency drift
+# is the prime suspect if they ever disagree.
+numpy==2.5.5
+astropy==8.0.3
+lightkurve==2.6.0
+astroquery==0.4.11
+matplotlib==3.11.2
+scipy==1.18.1
+Markdown==3.11.4
+weasyprint==70.0
