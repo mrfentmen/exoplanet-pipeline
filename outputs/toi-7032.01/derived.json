@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "rp_rearth_measured": 2.5266737909939696,
+    "period_days_data": 17.87773234282495,
+    "r_star_rsun": 0.72,
+    "teff_k": 4526.0,
+    "stellar_mass_rsun": 0.71,
+    "stellar_mass_source": "TIC catalog",
+    "j_mag": 7.178
+  },
+  "derived_exact": {
+    "semi_major_axis_au": 0.11937157401896949,
+    "stellar_luminosity_lsun": 0.1951699906443629,
+    "insolation_earth_units": 13.696550414224593,
+    "teq_k_albedo0": 535.9987332732793,
+    "teq_k_albedo03": 490.27333484277165,
+    "hz_boundaries_au": {
+      "recent_venus": {
+        "seff": 1.5665853233843972,
+        "distance_au": 0.352963253442005
+      },
+      "runaway_greenhouse": {
+        "seff": 0.9764207998245477,
+        "distance_au": 0.44708284875359766
+      },
+      "maximum_greenhouse": {
+        "seff": 0.2862134508397543,
+        "distance_au": 0.8257745627405532
+      },
+      "early_mars": {
+        "seff": 0.25726849741758073,
+        "distance_au": 0.8709900939102316
+      }
+    },
+    "hz_position": "inside the inner edge of the habitable zone (too hot: closer to the star than the runaway-greenhouse boundary)"
+  },
+  "estimated_from_forecaster_mean_relation": {
+    "mass_earth": 6.948354367832946,
+    "segment": "Neptunian segment",
+    "density_g_cc": 2.3734824888039023,
+    "surface_gravity_earth": 1.0883876584108816,
+    "surface_gravity_ms2": 10.67708292901075,
+    "escape_velocity_earth": 1.6583125673250119,
+    "escape_velocity_km_s": 18.556517628366883,
+    "composition_class": "a low-density sub-Neptune: a substantial gas envelope is required by the size and estimated density"
+  },
+  "assessments": {
+    "tidal_locking": "possibly locked; at this distance the answer depends on the system's age and the planet's early spin",
+    "tsm_kempton2018": 110.92639077414303
+  }
+}
