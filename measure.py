@@ -24,6 +24,7 @@ Nothing here publishes anything. The paper stage reads results.json.
 import argparse
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,8 +37,17 @@ TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 
 def tap_query(query: str) -> list[dict]:
     url = TAP + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-    with urllib.request.urlopen(url, timeout=60) as r:
-        return json.load(r)
+    last = None
+    for attempt, wait in enumerate((0, 10, 30)):
+        if wait:
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(url, timeout=90) as r:
+                return json.load(r)
+        except Exception as e:
+            last = e
+            print(f"TAP attempt {attempt + 1} failed ({e}); retrying")
+    raise last
 
 
 CACHE = Path(__file__).parent / "catalog-cache.json"
