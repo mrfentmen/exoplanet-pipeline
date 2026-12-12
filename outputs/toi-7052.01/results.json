@@ -1,0 +1,66 @@
+{
+  "toi": "TOI-7052.01",
+  "tic": 22038430,
+  "disposition": "PC",
+  "sectors": [
+    26
+  ],
+  "n_points": 16807,
+  "obs_span_btjd": [
+    2010.270789575353,
+    2035.1373946529893
+  ],
+  "transits_covered": 9,
+  "star": {
+    "radius_rsun": 0.64,
+    "teff_k": 4269.0,
+    "tmag": 8.9588,
+    "distance_pc": 29.7194
+  },
+  "catalog": {
+    "period_days": 2.8862017,
+    "depth_ppm": 412.0,
+    "rp_naive_rearth": 1.417012597657932,
+    "pipeline_rp_rearth": 1.71911,
+    "fold_depth_ppm": 315.1893615722656
+  },
+  "bls": {
+    "period_days": 2.975699511293983,
+    "epoch_btjd": 2010.288289352005,
+    "duration_days": 0.03499955330362302,
+    "depth_ppm": 466.1607583313449,
+    "period_offset_sec_per_orbit": -7732.610895800116
+  },
+  "windows": {
+    "0.8x": {
+      "half_width_days": 0.006344719022880781,
+      "in_transit_points": 78,
+      "depth_ppm": 420.68054700095115,
+      "rp_rearth": 1.4318625099602018
+    },
+    "1.0x": {
+      "half_width_days": 0.007930898778600976,
+      "in_transit_points": 99,
+      "depth_ppm": 434.2465401891982,
+      "rp_rearth": 1.454766483421234
+    },
+    "1.3x": {
+      "half_width_days": 0.01031016841218127,
+      "in_transit_points": 128,
+      "depth_ppm": 494.04089409765817,
+      "rp_rearth": 1.5516956861674855
+    }
+  },
+  "result": {
+    "depth_ppm": 434.2465401891982,
+    "rp_rearth": 1.454766483421234,
+    "rp_window_range": [
+      1.4318625099602018,
+      1.5516956861674855
+    ]
+  },
+  "flags": [
+    "Catalog period differs from the data-derived period by -7732.6 s per orbit; the catalog-ephemeris fold is not trusted.",
+    "BLS depth under 500 ppm: weak dip, treat with suspicion."
+  ]
+}
