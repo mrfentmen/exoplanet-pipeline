@@ -94,8 +94,13 @@ jobs:
             echo "Nothing to commit."
           else
             git commit -m "Run TOI-${{ inputs.toi }} (measure: ${{ steps.measure.outcome }}, derive: ${{ steps.derive.outcome }}, paper: ${{ steps.paper.outcome }})"
+            # measure.py refreshes catalog-cache.json on every run, leaving
+            # the tree dirty; git pull --rebase refuses unstaged changes.
+            # Discard the cache refresh (committing it would conflict
+            # between parallel runs) and autostash anything else.
+            git checkout -- catalog-cache.json 2>/dev/null || true
             for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main
+              git pull --rebase --autostash origin main
               if git push; then
                 break
               fi
