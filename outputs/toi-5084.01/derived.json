@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "rp_rearth_measured": 1.1935500202146552,
+    "period_days_data": 5.83208205387378,
+    "r_star_rsun": 0.75,
+    "teff_k": 4544.0,
+    "stellar_mass_rsun": 0.72,
+    "stellar_mass_source": "TIC catalog",
+    "j_mag": 6.61
+  },
+  "derived_exact": {
+    "semi_major_axis_au": 0.05683289331147223,
+    "stellar_luminosity_lsun": 0.2151620470791492,
+    "insolation_earth_units": 66.61409549015492,
+    "teq_k_albedo0": 795.9806256580532,
+    "teq_k_albedo03": 728.0764889655837,
+    "hz_boundaries_au": {
+      "recent_venus": {
+        "seff": 1.5686102441830359,
+        "distance_au": 0.3703610530913004
+      },
+      "runaway_greenhouse": {
+        "seff": 0.9776831562457368,
+        "distance_au": 0.46911980404853565
+      },
+      "maximum_greenhouse": {
+        "seff": 0.28705791036204603,
+        "distance_au": 0.86576111167254
+      },
+      "early_mars": {
+        "seff": 0.2580276288249608,
+        "distance_au": 0.9131659896745813
+      }
+    },
+    "hz_position": "inside the inner edge of the habitable zone (too hot: closer to the star than the runaway-greenhouse boundary)"
+  },
+  "estimated_from_forecaster_mean_relation": {
+    "mass_earth": 1.8854474157146268,
+    "segment": "Terran segment",
+    "density_g_cc": 6.110041359923556,
+    "surface_gravity_earth": 1.323528128611459,
+    "surface_gravity_ms2": 12.983810941678414,
+    "escape_velocity_earth": 1.2568599860998326,
+    "escape_velocity_km_s": 14.064263244457127,
+    "composition_class": "consistent with a rocky (Terran) world: size and estimated density both sit on the rocky side of the divide"
+  },
+  "assessments": {
+    "tidal_locking": "likely tidally locked over the system's age",
+    "tsm_kempton2018": 11.55157015463365
+  }
+}
