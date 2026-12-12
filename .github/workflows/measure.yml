@@ -92,7 +92,17 @@ jobs:
             echo "Nothing to commit."
           else
             git commit -m "Run TOI-${{ inputs.toi }} (measure: ${{ steps.measure.outcome }}, derive: ${{ steps.derive.outcome }}, paper: ${{ steps.paper.outcome }})"
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" = "5" ]; then
+                echo "Push failed after 5 attempts; outputs survive as the run artifact."
+                exit 1
+              fi
+              sleep $((attempt * 5))
+            done
           fi
 
       - name: Fail the run if the measure stage failed
