@@ -1,0 +1,69 @@
+{
+  "toi": "TOI-6713.01",
+  "tic": 428673146,
+  "disposition": "PC",
+  "sectors": [
+    10,
+    36,
+    63,
+    90,
+    101
+  ],
+  "n_points": 81258,
+  "obs_span_btjd": [
+    1571.6357961654674,
+    4125.286961036403
+  ],
+  "transits_covered": 52,
+  "star": {
+    "radius_rsun": 0.757603,
+    "teff_k": 4944.24,
+    "tmag": 7.0276,
+    "distance_pc": 20.3632
+  },
+  "catalog": {
+    "period_days": 2.1538049,
+    "depth_ppm": 137.9312313,
+    "rp_naive_rearth": 0.970550464054259,
+    "pipeline_rp_rearth": 0.8814471,
+    "fold_depth_ppm": 134.8257064819336
+  },
+  "bls": {
+    "period_days": 2.1538268375997864,
+    "epoch_btjd": 1573.675476902371,
+    "duration_days": 0.06746025783533408,
+    "depth_ppm": 116.39091981938547,
+    "period_offset_sec_per_orbit": -1.8954086215558164
+  },
+  "windows": {
+    "0.8x": {
+      "half_width_days": 0.012229195540389362,
+      "in_transit_points": 913,
+      "depth_ppm": 142.27986001580373,
+      "rp_rearth": 0.9857312606591887
+    },
+    "1.0x": {
+      "half_width_days": 0.0152864944254867,
+      "in_transit_points": 1141,
+      "depth_ppm": 145.32275354550706,
+      "rp_rearth": 0.9962162558814801
+    },
+    "1.3x": {
+      "half_width_days": 0.019872442753132713,
+      "in_transit_points": 1476,
+      "depth_ppm": 141.079254143639,
+      "rp_rearth": 0.9815634818531539
+    }
+  },
+  "result": {
+    "depth_ppm": 145.32275354550706,
+    "rp_rearth": 0.9962162558814801,
+    "rp_window_range": [
+      0.9857312606591887,
+      0.9815634818531539
+    ]
+  },
+  "flags": [
+    "BLS depth under 500 ppm: weak dip, treat with suspicion."
+  ]
+}
